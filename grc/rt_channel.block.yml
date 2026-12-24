@@ -1,0 +1,24 @@
+id: rt_channel
+label: Ray-Traced Channel
+category: '[Channel Models]'
+flags: [python]
+parameters:
+- {id: paths_file, label: Paths JSON, dtype: file_open}
+- {id: samp_rate, label: Sample Rate, dtype: real, default: samp_rate}
+- {id: noise_voltage, label: Noise Voltage, dtype: real, default: '0.0'}
+- {id: freq_offset, label: Frequency Offset (cycles/sample), dtype: real, default: '0.0'}
+- {id: seed, label: Seed, dtype: int, default: '0'}
+inputs:
+- {domain: stream, dtype: complex}
+outputs:
+- {domain: stream, dtype: complex}
+templates:
+  imports: |-
+    from rt_channel import rt_channel
+    import channel_math
+  make: rt_channel(channel_math.normalize(channel_math.load_paths(${paths_file})), ${samp_rate}, ${noise_voltage}, ${freq_offset}, ${seed})
+  callbacks:
+  - set_noise_voltage(${noise_voltage})
+  - set_freq_offset(${freq_offset})
+documentation: Put src/ on PYTHONPATH and this folder on GRC_BLOCKS_PATH.
+file_format: 1

@@ -1,0 +1,7 @@
+[
+  {"name": "numpy_model", "env": "core", "cmd": "-m pytest -q tests/test_math.py"},
+  {"name": "gnuradio_block", "env": "docker:ece-sdr", "cmd": "python3 -m pytest -q -p no:cacheprovider tests/test_gnuradio.py"},
+  {"name": "munich_sounding", "env": "docker:ece-sdr", "cmd": "python3 src/demo.py"},
+  {"name": "grc_gui", "env": "none", "cmd": "", "label": "PENDING_EXTERNAL_TOOL",
+   "why": "grc/rt_channel.block.yml has not been opened in the GNU Radio Companion GUI, which needs a desktop session"}
+]

@@ -1,0 +1,25 @@
+{
+  "sample_rate_hz": 20000000.0,
+  "paths": 7,
+  "taps": 49,
+  "samples": 600000,
+  "impulse_response_error_db": -40.5,
+  "snr_requested_vs_measured_db": [
+    [
+      0,
+      0.017
+    ],
+    [
+      10,
+      9.952
+    ],
+    [
+      20,
+      20.016
+    ],
+    [
+      30,
+      30.025
+    ]
+  ]
+}
